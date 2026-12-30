@@ -19,8 +19,7 @@ print(df.head())
 df = df.dropna(subset=["final_grade"])
 
 numerical = [
-    "study_hours",
-    "attendance_percentage"
+    "study_hours","attendance_percentage"
 ]
 
 categorical = [
@@ -30,9 +29,7 @@ categorical = [
 X = df[numerical + categorical]
 y = df["final_grade"]
 
-numerical_preprocessor = Pipeline([
-    ("imputer", SimpleImputer(strategy="median"))
-])
+numerical_preprocessor = Pipeline([("imputer", SimpleImputer(strategy="median"))])
 
 categorical_preprocessor = Pipeline([
     ("imputer", SimpleImputer(strategy="most_frequent")),
@@ -52,13 +49,7 @@ model = Pipeline([
     ))
 ])
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
-)
+X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.2,random_state=42,stratify=y)
 
 model.fit(X_train, y_train)
 
