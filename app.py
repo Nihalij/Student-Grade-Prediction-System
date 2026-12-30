@@ -34,18 +34,11 @@ st.write(
 st.sidebar.header("Enter Student Details")
 
 hours = st.sidebar.number_input(
-    "Study Hours",
-    min_value=0.0,
-    max_value=100.0,
-    value=5.0,
-    step=0.5
+    "Study Hours",min_value=0.0,max_value=100.0,value=5.0,step=0.5
 )
 
 attendance = st.sidebar.slider(
-    "Attendance Percentage",
-    min_value=0,
-    max_value=100,
-    value=75
+    "Attendance Percentage",min_value=0,max_value=100,value=75
 )
 
 internet = st.sidebar.selectbox(
@@ -70,10 +63,7 @@ with col3:
 st.divider()
 
 tab1, tab2, tab3, tab4 = st.tabs([
-    "Prediction",
-    "Dataset",
-    "Visualization",
-    "Model Performance"
+    "Prediction","Dataset","Visualization", "Model Performance"
 ])
 
 with tab1:
@@ -92,7 +82,7 @@ with tab1:
 
         st.success(f"Predicted Grade: {prediction[0]}")
 
-        # Prediction probabilities
+        
         probabilities = model.predict_proba(input_data)[0]
 
         probability_df = pd.DataFrame({
