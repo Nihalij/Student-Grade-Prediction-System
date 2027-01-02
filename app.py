@@ -14,7 +14,7 @@ def load_model():
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(r"C:\Users\aadis\OneDrive\Desktop\Streamlit\archive (17)\Student_Performance.csv")
+    return pd.read_csv("Student_Performance.csv")
 
 @st.cache_data
 def load_metrics():
